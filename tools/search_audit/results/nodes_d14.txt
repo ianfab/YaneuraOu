@@ -1,0 +1,5 @@
+d14_A1k6.jsonl: n=1000 nodes -21.0% [-25.1,-17.0]  (base total 210880067)
+d14_D1k6.jsonl: n=1000 nodes -16.1% [-20.7,-11.1]  (base total 210880067)
+d14_E1k6.jsonl: n=1000 nodes -4.1% [-9.0,+0.5]  (base total 210880067)
+d14_C1k6.jsonl: n=300 nodes -11.1% [-18.5,-2.3]  (base total 65549851)
+d14_A0k6.jsonl: n=300 nodes -16.0% [-24.0,-6.5]  (base total 65549851)

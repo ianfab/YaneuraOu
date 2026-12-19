@@ -1,0 +1,7 @@
+STAT cut=0 depth=d6-7 nobeta=0 same-first=0 tt=0 goodcap=0 badcap=0 goodquiet=0 badquiet=0 gainNodes=0 oracleNodes=0
+STAT cut=0 depth=d8-10 nobeta=0 same-first=0 tt=0 goodcap=0 badcap=0 goodquiet=0 badquiet=0 gainNodes=0 oracleNodes=0
+STAT cut=0 depth=d11+ nobeta=0 same-first=0 tt=0 goodcap=0 badcap=0 goodquiet=0 badquiet=0 gainNodes=0 oracleNodes=0
+STAT cut=1 depth=d6-7 nobeta=325862 same-first=1098104 tt=581206 goodcap=75253 badcap=193861 goodquiet=285824 badquiet=150439 gainNodes=16618180 oracleNodes=22919802
+STAT cut=1 depth=d8-10 nobeta=339252 same-first=901635 tt=599371 goodcap=90264 badcap=271749 goodquiet=402093 badquiet=226936 gainNodes=44168013 oracleNodes=58122304
+STAT cut=1 depth=d11+ nobeta=183668 same-first=470151 tt=433105 goodcap=78320 badcap=262436 goodquiet=332949 badquiet=204823 gainNodes=137864943 oracleNodes=218664816
+TOTAL nodesTested=7507301 aborted=17

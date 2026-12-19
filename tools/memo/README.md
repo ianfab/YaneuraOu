@@ -17,6 +17,7 @@
 
 | ファイル | 内容・用途 |
 | --- | --- |
+| [search-headroom-vs-stockfish.md](search-headroom-vs-stockfish.md) | 探索と指し手オーダリングがStockfishと比べてどこまで詰められているかの計測(構造比較、MO-Orakel、枝刈り監査)。本文はドイツ語です。 |
 | [search-audit-20261029.txt](search-audit-20261029.txt) | 不具合の処理台帳。SA-01〜SA-18、性能候補PC-01の内容、推奨処理順、再現条件、調査の訂正を記録。再現済みの問題と未再現の候補を区別しています。 |
 | [stockfish-port-review-20261029.txt](stockfish-port-review-20261029.txt) | 2026-04-29〜2026-10-29の期間に抽出したStockfish全280コミットを個別に精査した詳細レビュー。移植可否、対応するやねうら王の実装、理由、依存関係、必要な検証を記載。 |
 | [search-audit-20261029-stockfish.tsv](search-audit-20261029-stockfish.tsv) | 同じ280コミットの一覧。SF-001〜SF-280のID、コミット、判定、理由などを収録。検索・比較用です。 |

@@ -1,0 +1,7 @@
+STAT cut=0 depth=d6-7 nobeta=1404644 same-first=92574 tt=31982 goodcap=8188 badcap=12864 goodquiet=44837 badquiet=12056 gainNodes=1526522 oracleNodes=5574409
+STAT cut=0 depth=d8-10 nobeta=1342236 same-first=84039 tt=38212 goodcap=8596 badcap=12678 goodquiet=48256 badquiet=14815 gainNodes=4374428 oracleNodes=14368561
+STAT cut=0 depth=d11+ nobeta=817675 same-first=33299 tt=33747 goodcap=4733 badcap=7541 goodquiet=27684 badquiet=11863 gainNodes=16398120 oracleNodes=47072653
+STAT cut=1 depth=d6-7 nobeta=291165 same-first=1024687 tt=540290 goodcap=68978 badcap=182094 goodquiet=269054 badquiet=143274 gainNodes=15829074 oracleNodes=21579680
+STAT cut=1 depth=d8-10 nobeta=310040 same-first=849813 tt=555527 goodcap=83467 badcap=257985 goodquiet=384519 badquiet=217220 gainNodes=42491807 oracleNodes=54880140
+STAT cut=1 depth=d11+ nobeta=169049 same-first=453283 tt=403121 goodcap=72601 badcap=252849 goodquiet=318650 badquiet=198409 gainNodes=128492295 oracleNodes=200128926
+TOTAL nodesTested=11138594 aborted=1
