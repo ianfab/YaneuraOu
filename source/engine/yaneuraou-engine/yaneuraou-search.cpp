@@ -3357,7 +3357,7 @@ moves_loop:  // When in check, search starts here
                         if (!isCap)
                             moOracle = m;
                     }
-                    else if (O.var == 'B' ? !isCap : O.var == 'C' ? isCap : true)
+                    else if (O.var == 'B' ? !isCap : O.var == 'C' ? isCap : O.var == 'F' ? (isCap && !ss->inCheck) : O.var == 'G' ? !ss->inCheck : true)
                     {
                         moOracle  = m;
                         moPending = true;
@@ -3365,6 +3365,8 @@ moves_loop:  // When in check, search starts here
                 }
             }
             O.cnt[cutNode][db][cls]++;
+            if (ss->inCheck)
+                O.cntChk[cutNode][db][cls]++;
             if (cutNode)
                 for (int i = 0; i < int(O.rec.size()); ++i)
                 {
@@ -3377,6 +3379,8 @@ moves_loop:  // When in check, search starts here
                     O.capO[g][R.inhand] += i == best;
                     if (g)
                     {
+                        O.cmN[ss->inCheck][R.ptype & 15][R.mtype & 15][R.see0]++;
+                        O.cmO[ss->inCheck][R.ptype & 15][R.mtype & 15][R.see0] += i == best;
                         O.capTypeN[R.ptype & 15][R.inhand]++;
                         O.capTypeO[R.ptype & 15][R.inhand] += i == best;
                     }
@@ -4056,7 +4060,9 @@ moves_loop:  // When in check, search starts here
               {move.to_u32(), u64(nodes) - moN0, int(value), moveCount, moStageLast, int(capture),
                (capture && pos.piece_on(move.to_sq()) != NO_PIECE)
                  ? int(hand_count(pos.hand_of(pos.side_to_move()), raw_type_of(pos.piece_on(move.to_sq()))) > 0) : -1,
-               capture && pos.piece_on(move.to_sq()) != NO_PIECE ? int(raw_type_of(pos.piece_on(move.to_sq()))) : 0});
+               capture && pos.piece_on(move.to_sq()) != NO_PIECE ? int(type_of(pos.piece_on(move.to_sq()))) : 0,
+               int(type_of(pos.moved_piece(move))),
+               capture ? int(pos.see_ge(move, 0)) : 0});
 #endif
 
 #if STOCKFISH

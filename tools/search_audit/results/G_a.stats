@@ -1,0 +1,407 @@
+STAT cut=0 depth=d6-7 nobeta=248777 same-first=16556 tt=5782 goodcap=1306 badcap=2358 goodquiet=8032 badquiet=2324 gainNodes=261503 oracleNodes=986937
+STAT cut=0 depth=d8-10 nobeta=241271 same-first=14765 tt=6497 goodcap=1418 badcap=2202 goodquiet=8419 badquiet=2742 gainNodes=743264 oracleNodes=2483207
+STAT cut=0 depth=d11+ nobeta=153550 same-first=6136 tt=5958 goodcap=809 badcap=1353 goodquiet=4924 badquiet=2167 gainNodes=3391218 oracleNodes=10614002
+STAT cut=1 depth=d6-7 nobeta=50770 same-first=176192 tt=96251 goodcap=10836 badcap=30106 goodquiet=46249 badquiet=27415 gainNodes=2750969 oracleNodes=3633103
+STAT cut=1 depth=d8-10 nobeta=53794 same-first=144486 tt=96761 goodcap=13512 badcap=42051 goodquiet=66625 badquiet=39282 gainNodes=7418779 oracleNodes=9213202
+STAT cut=1 depth=d11+ nobeta=31092 same-first=80597 tt=75425 goodcap=12622 badcap=42802 goodquiet=60653 badquiet=37982 gainNodes=25312979 oracleNodes=39727903
+CAP stage=good inhand=0 searched=490367 reachbeta=218166 oracle=105148
+CAP stage=good inhand=1 searched=333937 reachbeta=136379 oracle=63266
+CAP stage=bad inhand=0 searched=709078 reachbeta=245387 oracle=108948
+CAP stage=bad inhand=1 searched=1066430 reachbeta=179427 oracle=63812
+CAPT badtype=1 inhand=0 searched=103104 oracle=1228
+CAPT badtype=1 inhand=1 searched=865281 oracle=11116
+CAPT badtype=2 inhand=0 searched=58032 oracle=2706
+CAPT badtype=2 inhand=1 searched=9582 oracle=1002
+CAPT badtype=3 inhand=0 searched=118871 oracle=7290
+CAPT badtype=3 inhand=1 searched=41117 oracle=4174
+CAPT badtype=4 inhand=0 searched=168047 oracle=17433
+CAPT badtype=4 inhand=1 searched=32556 oracle=7633
+CAPT badtype=5 inhand=0 searched=50554 oracle=18445
+CAPT badtype=5 inhand=1 searched=27385 oracle=12645
+CAPT badtype=6 inhand=0 searched=21788 oracle=10217
+CAPT badtype=6 inhand=1 searched=4870 oracle=2727
+CAPT badtype=7 inhand=0 searched=107262 oracle=18476
+CAPT badtype=7 inhand=1 searched=32900 oracle=6667
+CAPT badtype=9 inhand=0 searched=4234 oracle=704
+CAPT badtype=9 inhand=1 searched=30093 oracle=8350
+CAPT badtype=10 inhand=0 searched=3178 oracle=871
+CAPT badtype=10 inhand=1 searched=562 oracle=200
+CAPT badtype=11 inhand=0 searched=21935 oracle=7359
+CAPT badtype=11 inhand=1 searched=8936 oracle=3300
+CAPT badtype=12 inhand=0 searched=7715 oracle=2788
+CAPT badtype=12 inhand=1 searched=3222 oracle=1187
+CAPT badtype=13 inhand=0 searched=21059 oracle=10095
+CAPT badtype=13 inhand=1 searched=7306 oracle=3232
+CAPT badtype=14 inhand=0 searched=23299 oracle=11336
+CAPT badtype=14 inhand=1 searched=2620 oracle=1579
+CM chk=0 cap=1 mover=1 see0=1 searched=89573 oracle=1170
+CM chk=0 cap=1 mover=2 see0=0 searched=14821 oracle=128
+CM chk=0 cap=1 mover=2 see0=1 searched=13364 oracle=160
+CM chk=0 cap=1 mover=3 see0=0 searched=67245 oracle=268
+CM chk=0 cap=1 mover=3 see0=1 searched=18660 oracle=236
+CM chk=0 cap=1 mover=4 see0=0 searched=71056 oracle=394
+CM chk=0 cap=1 mover=4 see0=1 searched=50022 oracle=657
+CM chk=0 cap=1 mover=5 see0=0 searched=38972 oracle=139
+CM chk=0 cap=1 mover=5 see0=1 searched=11457 oracle=237
+CM chk=0 cap=1 mover=6 see0=0 searched=42725 oracle=50
+CM chk=0 cap=1 mover=6 see0=1 searched=26819 oracle=455
+CM chk=0 cap=1 mover=7 see0=0 searched=24937 oracle=77
+CM chk=0 cap=1 mover=7 see0=1 searched=35592 oracle=429
+CM chk=0 cap=1 mover=8 see0=1 searched=10577 oracle=51
+CM chk=0 cap=1 mover=9 see0=0 searched=6321 oracle=88
+CM chk=0 cap=1 mover=9 see0=1 searched=11631 oracle=175
+CM chk=0 cap=1 mover=10 see0=0 searched=5393 oracle=65
+CM chk=0 cap=1 mover=10 see0=1 searched=380 oracle=3
+CM chk=0 cap=1 mover=11 see0=0 searched=66202 oracle=931
+CM chk=0 cap=1 mover=11 see0=1 searched=7081 oracle=74
+CM chk=0 cap=1 mover=12 see0=0 searched=22715 oracle=132
+CM chk=0 cap=1 mover=12 see0=1 searched=11702 oracle=112
+CM chk=0 cap=1 mover=13 see0=0 searched=110633 oracle=448
+CM chk=0 cap=1 mover=13 see0=1 searched=34123 oracle=429
+CM chk=0 cap=1 mover=14 see0=0 searched=108782 oracle=115
+CM chk=0 cap=1 mover=14 see0=1 searched=37703 oracle=210
+CM chk=0 cap=2 mover=1 see0=1 searched=216 oracle=4
+CM chk=0 cap=2 mover=2 see0=1 searched=248 oracle=23
+CM chk=0 cap=2 mover=3 see0=0 searched=557 oracle=31
+CM chk=0 cap=2 mover=3 see0=1 searched=68 oracle=3
+CM chk=0 cap=2 mover=4 see0=0 searched=2423 oracle=63
+CM chk=0 cap=2 mover=4 see0=1 searched=2736 oracle=2
+CM chk=0 cap=2 mover=5 see0=0 searched=1474 oracle=29
+CM chk=0 cap=2 mover=6 see0=0 searched=1608 oracle=16
+CM chk=0 cap=2 mover=7 see0=0 searched=1165 oracle=15
+CM chk=0 cap=2 mover=7 see0=1 searched=755 oracle=6
+CM chk=0 cap=2 mover=8 see0=1 searched=17 oracle=0
+CM chk=0 cap=2 mover=9 see0=0 searched=210 oracle=12
+CM chk=0 cap=2 mover=9 see0=1 searched=4541 oracle=25
+CM chk=0 cap=2 mover=10 see0=0 searched=30 oracle=1
+CM chk=0 cap=2 mover=10 see0=1 searched=1166 oracle=11
+CM chk=0 cap=2 mover=11 see0=0 searched=900 oracle=22
+CM chk=0 cap=2 mover=11 see0=1 searched=78 oracle=1
+CM chk=0 cap=2 mover=12 see0=0 searched=422 oracle=9
+CM chk=0 cap=2 mover=12 see0=1 searched=3081 oracle=9
+CM chk=0 cap=2 mover=13 see0=0 searched=10135 oracle=59
+CM chk=0 cap=2 mover=13 see0=1 searched=2632 oracle=10
+CM chk=0 cap=2 mover=14 see0=0 searched=9347 oracle=30
+CM chk=0 cap=2 mover=14 see0=1 searched=15752 oracle=67
+CM chk=0 cap=3 mover=1 see0=1 searched=169 oracle=6
+CM chk=0 cap=3 mover=2 see0=1 searched=638 oracle=12
+CM chk=0 cap=3 mover=3 see0=1 searched=1247 oracle=73
+CM chk=0 cap=3 mover=4 see0=0 searched=28806 oracle=325
+CM chk=0 cap=3 mover=4 see0=1 searched=3926 oracle=18
+CM chk=0 cap=3 mover=5 see0=0 searched=2163 oracle=48
+CM chk=0 cap=3 mover=5 see0=1 searched=987 oracle=10
+CM chk=0 cap=3 mover=6 see0=0 searched=6178 oracle=37
+CM chk=0 cap=3 mover=6 see0=1 searched=978 oracle=1
+CM chk=0 cap=3 mover=7 see0=0 searched=7118 oracle=45
+CM chk=0 cap=3 mover=7 see0=1 searched=1442 oracle=7
+CM chk=0 cap=3 mover=8 see0=1 searched=370 oracle=1
+CM chk=0 cap=3 mover=9 see0=0 searched=1555 oracle=29
+CM chk=0 cap=3 mover=9 see0=1 searched=482 oracle=2
+CM chk=0 cap=3 mover=10 see0=0 searched=195 oracle=1
+CM chk=0 cap=3 mover=10 see0=1 searched=645 oracle=11
+CM chk=0 cap=3 mover=11 see0=0 searched=52 oracle=0
+CM chk=0 cap=3 mover=11 see0=1 searched=447 oracle=51
+CM chk=0 cap=3 mover=12 see0=0 searched=3972 oracle=33
+CM chk=0 cap=3 mover=12 see0=1 searched=1898 oracle=11
+CM chk=0 cap=3 mover=13 see0=0 searched=40855 oracle=180
+CM chk=0 cap=3 mover=13 see0=1 searched=5511 oracle=35
+CM chk=0 cap=3 mover=14 see0=0 searched=23683 oracle=58
+CM chk=0 cap=3 mover=14 see0=1 searched=1221 oracle=6
+CM chk=0 cap=4 mover=2 see0=1 searched=8 oracle=0
+CM chk=0 cap=4 mover=3 see0=1 searched=990 oracle=30
+CM chk=0 cap=4 mover=4 see0=1 searched=735 oracle=54
+CM chk=0 cap=4 mover=5 see0=0 searched=17588 oracle=309
+CM chk=0 cap=4 mover=5 see0=1 searched=6 oracle=1
+CM chk=0 cap=4 mover=6 see0=0 searched=11452 oracle=151
+CM chk=0 cap=4 mover=6 see0=1 searched=15 oracle=0
+CM chk=0 cap=4 mover=7 see0=0 searched=3582 oracle=78
+CM chk=0 cap=4 mover=7 see0=1 searched=537 oracle=12
+CM chk=0 cap=4 mover=9 see0=0 searched=886 oracle=18
+CM chk=0 cap=4 mover=10 see0=0 searched=20 oracle=1
+CM chk=0 cap=4 mover=10 see0=1 searched=3 oracle=0
+CM chk=0 cap=4 mover=11 see0=0 searched=193 oracle=13
+CM chk=0 cap=4 mover=11 see0=1 searched=283 oracle=15
+CM chk=0 cap=4 mover=12 see0=0 searched=282 oracle=4
+CM chk=0 cap=4 mover=12 see0=1 searched=171 oracle=11
+CM chk=0 cap=4 mover=13 see0=0 searched=44167 oracle=561
+CM chk=0 cap=4 mover=13 see0=1 searched=119 oracle=2
+CM chk=0 cap=4 mover=14 see0=0 searched=64794 oracle=807
+CM chk=0 cap=4 mover=14 see0=1 searched=831 oracle=15
+CM chk=0 cap=5 mover=5 see0=1 searched=91 oracle=4
+CM chk=0 cap=5 mover=6 see0=0 searched=6746 oracle=127
+CM chk=0 cap=5 mover=13 see0=0 searched=864 oracle=11
+CM chk=0 cap=5 mover=13 see0=1 searched=797 oracle=68
+CM chk=0 cap=5 mover=14 see0=0 searched=7421 oracle=116
+CM chk=0 cap=6 mover=5 see0=1 searched=2 oracle=1
+CM chk=0 cap=6 mover=6 see0=1 searched=2 oracle=0
+CM chk=0 cap=6 mover=13 see0=1 searched=32 oracle=0
+CM chk=0 cap=6 mover=14 see0=0 searched=2348 oracle=57
+CM chk=0 cap=6 mover=14 see0=1 searched=14 oracle=0
+CM chk=0 cap=7 mover=2 see0=1 searched=2 oracle=1
+CM chk=0 cap=7 mover=3 see0=1 searched=355 oracle=7
+CM chk=0 cap=7 mover=4 see0=1 searched=2586 oracle=54
+CM chk=0 cap=7 mover=5 see0=0 searched=8326 oracle=61
+CM chk=0 cap=7 mover=6 see0=0 searched=1500 oracle=44
+CM chk=0 cap=7 mover=6 see0=1 searched=7 oracle=0
+CM chk=0 cap=7 mover=7 see0=1 searched=1633 oracle=30
+CM chk=0 cap=7 mover=9 see0=1 searched=37 oracle=3
+CM chk=0 cap=7 mover=10 see0=1 searched=2 oracle=0
+CM chk=0 cap=7 mover=11 see0=1 searched=2310 oracle=23
+CM chk=0 cap=7 mover=12 see0=1 searched=670 oracle=32
+CM chk=0 cap=7 mover=13 see0=0 searched=22848 oracle=679
+CM chk=0 cap=7 mover=13 see0=1 searched=173 oracle=3
+CM chk=0 cap=7 mover=14 see0=0 searched=50996 oracle=896
+CM chk=0 cap=7 mover=14 see0=1 searched=294 oracle=7
+CM chk=0 cap=9 mover=2 see0=1 searched=324 oracle=1
+CM chk=0 cap=9 mover=3 see0=1 searched=1992 oracle=25
+CM chk=0 cap=9 mover=4 see0=1 searched=1750 oracle=9
+CM chk=0 cap=9 mover=5 see0=0 searched=244 oracle=0
+CM chk=0 cap=9 mover=5 see0=1 searched=242 oracle=0
+CM chk=0 cap=9 mover=6 see0=0 searched=518 oracle=5
+CM chk=0 cap=9 mover=6 see0=1 searched=1 oracle=0
+CM chk=0 cap=9 mover=7 see0=1 searched=2786 oracle=25
+CM chk=0 cap=9 mover=13 see0=0 searched=1987 oracle=33
+CM chk=0 cap=9 mover=13 see0=1 searched=1 oracle=0
+CM chk=0 cap=9 mover=14 see0=0 searched=170 oracle=0
+CM chk=0 cap=9 mover=14 see0=1 searched=184 oracle=0
+CM chk=0 cap=10 mover=3 see0=1 searched=28 oracle=1
+CM chk=0 cap=10 mover=4 see0=1 searched=35 oracle=0
+CM chk=0 cap=10 mover=5 see0=0 searched=202 oracle=3
+CM chk=0 cap=10 mover=6 see0=0 searched=125 oracle=6
+CM chk=0 cap=10 mover=7 see0=1 searched=116 oracle=3
+CM chk=0 cap=10 mover=13 see0=0 searched=40 oracle=3
+CM chk=0 cap=10 mover=14 see0=0 searched=348 oracle=2
+CM chk=0 cap=11 mover=3 see0=1 searched=3 oracle=0
+CM chk=0 cap=11 mover=4 see0=1 searched=85 oracle=2
+CM chk=0 cap=11 mover=5 see0=0 searched=231 oracle=0
+CM chk=0 cap=11 mover=5 see0=1 searched=1 oracle=0
+CM chk=0 cap=11 mover=6 see0=0 searched=50 oracle=1
+CM chk=0 cap=11 mover=7 see0=1 searched=72 oracle=3
+CM chk=0 cap=11 mover=13 see0=0 searched=11 oracle=0
+CM chk=0 cap=11 mover=14 see0=0 searched=25 oracle=0
+CM chk=0 cap=12 mover=3 see0=1 searched=1 oracle=0
+CM chk=0 cap=12 mover=4 see0=1 searched=183 oracle=0
+CM chk=0 cap=12 mover=5 see0=0 searched=99 oracle=4
+CM chk=0 cap=12 mover=6 see0=0 searched=496 oracle=2
+CM chk=0 cap=12 mover=7 see0=1 searched=105 oracle=1
+CM chk=0 cap=12 mover=13 see0=0 searched=37 oracle=0
+CM chk=0 cap=12 mover=14 see0=0 searched=814 oracle=0
+CM chk=0 cap=12 mover=14 see0=1 searched=17 oracle=0
+CM chk=0 cap=13 mover=6 see0=0 searched=122 oracle=7
+CM chk=0 cap=13 mover=13 see0=1 searched=21 oracle=0
+CM chk=0 cap=13 mover=14 see0=0 searched=1231 oracle=17
+CM chk=1 cap=1 mover=3 see0=0 searched=11 oracle=1
+CM chk=1 cap=1 mover=3 see0=1 searched=348 oracle=112
+CM chk=1 cap=1 mover=4 see0=0 searched=18 oracle=3
+CM chk=1 cap=1 mover=4 see0=1 searched=2614 oracle=701
+CM chk=1 cap=1 mover=5 see0=0 searched=117 oracle=15
+CM chk=1 cap=1 mover=5 see0=1 searched=867 oracle=168
+CM chk=1 cap=1 mover=6 see0=0 searched=240 oracle=13
+CM chk=1 cap=1 mover=6 see0=1 searched=374 oracle=76
+CM chk=1 cap=1 mover=7 see0=0 searched=346 oracle=30
+CM chk=1 cap=1 mover=7 see0=1 searched=5417 oracle=931
+CM chk=1 cap=1 mover=8 see0=1 searched=18234 oracle=2865
+CM chk=1 cap=1 mover=9 see0=0 searched=8 oracle=3
+CM chk=1 cap=1 mover=9 see0=1 searched=26 oracle=5
+CM chk=1 cap=1 mover=10 see0=1 searched=1 oracle=0
+CM chk=1 cap=1 mover=11 see0=0 searched=6 oracle=0
+CM chk=1 cap=1 mover=11 see0=1 searched=4 oracle=0
+CM chk=1 cap=1 mover=12 see0=1 searched=132 oracle=18
+CM chk=1 cap=1 mover=13 see0=0 searched=46 oracle=5
+CM chk=1 cap=1 mover=13 see0=1 searched=225 oracle=32
+CM chk=1 cap=1 mover=14 see0=0 searched=217 oracle=28
+CM chk=1 cap=1 mover=14 see0=1 searched=648 oracle=105
+CM chk=1 cap=2 mover=3 see0=0 searched=42 oracle=19
+CM chk=1 cap=2 mover=3 see0=1 searched=255 oracle=135
+CM chk=1 cap=2 mover=4 see0=0 searched=531 oracle=142
+CM chk=1 cap=2 mover=4 see0=1 searched=984 oracle=465
+CM chk=1 cap=2 mover=5 see0=0 searched=81 oracle=22
+CM chk=1 cap=2 mover=5 see0=1 searched=480 oracle=212
+CM chk=1 cap=2 mover=6 see0=0 searched=17 oracle=1
+CM chk=1 cap=2 mover=6 see0=1 searched=172 oracle=24
+CM chk=1 cap=2 mover=7 see0=0 searched=108 oracle=29
+CM chk=1 cap=2 mover=7 see0=1 searched=3279 oracle=1160
+CM chk=1 cap=2 mover=8 see0=1 searched=1640 oracle=881
+CM chk=1 cap=2 mover=9 see0=0 searched=2 oracle=0
+CM chk=1 cap=2 mover=9 see0=1 searched=8 oracle=4
+CM chk=1 cap=2 mover=11 see0=0 searched=3 oracle=3
+CM chk=1 cap=2 mover=11 see0=1 searched=1 oracle=1
+CM chk=1 cap=2 mover=12 see0=0 searched=37 oracle=2
+CM chk=1 cap=2 mover=12 see0=1 searched=41 oracle=20
+CM chk=1 cap=2 mover=13 see0=0 searched=70 oracle=18
+CM chk=1 cap=2 mover=13 see0=1 searched=137 oracle=64
+CM chk=1 cap=2 mover=14 see0=0 searched=40 oracle=4
+CM chk=1 cap=2 mover=14 see0=1 searched=125 oracle=54
+CM chk=1 cap=3 mover=1 see0=1 searched=3344 oracle=2596
+CM chk=1 cap=3 mover=2 see0=1 searched=289 oracle=146
+CM chk=1 cap=3 mover=3 see0=1 searched=275 oracle=211
+CM chk=1 cap=3 mover=4 see0=0 searched=1453 oracle=561
+CM chk=1 cap=3 mover=4 see0=1 searched=4629 oracle=2287
+CM chk=1 cap=3 mover=5 see0=0 searched=613 oracle=69
+CM chk=1 cap=3 mover=5 see0=1 searched=1088 oracle=440
+CM chk=1 cap=3 mover=6 see0=0 searched=420 oracle=104
+CM chk=1 cap=3 mover=6 see0=1 searched=614 oracle=275
+CM chk=1 cap=3 mover=7 see0=0 searched=1280 oracle=357
+CM chk=1 cap=3 mover=7 see0=1 searched=5115 oracle=1862
+CM chk=1 cap=3 mover=8 see0=1 searched=3474 oracle=615
+CM chk=1 cap=3 mover=9 see0=0 searched=22 oracle=11
+CM chk=1 cap=3 mover=9 see0=1 searched=70 oracle=43
+CM chk=1 cap=3 mover=10 see0=0 searched=2 oracle=2
+CM chk=1 cap=3 mover=10 see0=1 searched=52 oracle=37
+CM chk=1 cap=3 mover=11 see0=1 searched=5 oracle=2
+CM chk=1 cap=3 mover=12 see0=0 searched=90 oracle=27
+CM chk=1 cap=3 mover=12 see0=1 searched=18 oracle=9
+CM chk=1 cap=3 mover=13 see0=0 searched=537 oracle=69
+CM chk=1 cap=3 mover=13 see0=1 searched=1068 oracle=429
+CM chk=1 cap=3 mover=14 see0=0 searched=469 oracle=60
+CM chk=1 cap=3 mover=14 see0=1 searched=523 oracle=252
+CM chk=1 cap=4 mover=1 see0=1 searched=1401 oracle=726
+CM chk=1 cap=4 mover=2 see0=1 searched=886 oracle=302
+CM chk=1 cap=4 mover=3 see0=1 searched=2246 oracle=998
+CM chk=1 cap=4 mover=4 see0=1 searched=5616 oracle=2149
+CM chk=1 cap=4 mover=5 see0=0 searched=53 oracle=6
+CM chk=1 cap=4 mover=5 see0=1 searched=1308 oracle=508
+CM chk=1 cap=4 mover=6 see0=0 searched=364 oracle=55
+CM chk=1 cap=4 mover=6 see0=1 searched=4545 oracle=1899
+CM chk=1 cap=4 mover=7 see0=0 searched=606 oracle=70
+CM chk=1 cap=4 mover=7 see0=1 searched=21380 oracle=6477
+CM chk=1 cap=4 mover=8 see0=1 searched=12486 oracle=9032
+CM chk=1 cap=4 mover=9 see0=1 searched=167 oracle=52
+CM chk=1 cap=4 mover=10 see0=1 searched=63 oracle=23
+CM chk=1 cap=4 mover=11 see0=1 searched=13 oracle=6
+CM chk=1 cap=4 mover=12 see0=1 searched=20 oracle=11
+CM chk=1 cap=4 mover=13 see0=0 searched=227 oracle=42
+CM chk=1 cap=4 mover=13 see0=1 searched=1129 oracle=341
+CM chk=1 cap=4 mover=14 see0=0 searched=451 oracle=77
+CM chk=1 cap=4 mover=14 see0=1 searched=980 oracle=210
+CM chk=1 cap=5 mover=1 see0=1 searched=3704 oracle=3163
+CM chk=1 cap=5 mover=2 see0=1 searched=691 oracle=334
+CM chk=1 cap=5 mover=3 see0=1 searched=3363 oracle=1792
+CM chk=1 cap=5 mover=4 see0=1 searched=7028 oracle=2781
+CM chk=1 cap=5 mover=5 see0=1 searched=417 oracle=94
+CM chk=1 cap=5 mover=6 see0=0 searched=297 oracle=77
+CM chk=1 cap=5 mover=6 see0=1 searched=7358 oracle=3003
+CM chk=1 cap=5 mover=7 see0=1 searched=21321 oracle=5357
+CM chk=1 cap=5 mover=8 see0=1 searched=15922 oracle=13534
+CM chk=1 cap=5 mover=9 see0=1 searched=24 oracle=8
+CM chk=1 cap=5 mover=10 see0=1 searched=17 oracle=15
+CM chk=1 cap=5 mover=11 see0=1 searched=9 oracle=7
+CM chk=1 cap=5 mover=12 see0=1 searched=83 oracle=57
+CM chk=1 cap=5 mover=13 see0=0 searched=57 oracle=35
+CM chk=1 cap=5 mover=13 see0=1 searched=1107 oracle=282
+CM chk=1 cap=5 mover=14 see0=0 searched=171 oracle=53
+CM chk=1 cap=5 mover=14 see0=1 searched=451 oracle=172
+CM chk=1 cap=6 mover=1 see0=1 searched=83 oracle=48
+CM chk=1 cap=6 mover=2 see0=1 searched=1025 oracle=867
+CM chk=1 cap=6 mover=3 see0=1 searched=169 oracle=89
+CM chk=1 cap=6 mover=4 see0=1 searched=3846 oracle=1708
+CM chk=1 cap=6 mover=5 see0=1 searched=1055 oracle=357
+CM chk=1 cap=6 mover=6 see0=1 searched=250 oracle=79
+CM chk=1 cap=6 mover=7 see0=1 searched=9200 oracle=2319
+CM chk=1 cap=6 mover=8 see0=1 searched=7625 oracle=6979
+CM chk=1 cap=6 mover=9 see0=1 searched=11 oracle=8
+CM chk=1 cap=6 mover=10 see0=1 searched=21 oracle=8
+CM chk=1 cap=6 mover=11 see0=1 searched=18 oracle=13
+CM chk=1 cap=6 mover=12 see0=1 searched=41 oracle=35
+CM chk=1 cap=6 mover=13 see0=1 searched=712 oracle=266
+CM chk=1 cap=6 mover=14 see0=0 searched=7 oracle=6
+CM chk=1 cap=6 mover=14 see0=1 searched=197 oracle=104
+CM chk=1 cap=7 mover=1 see0=1 searched=2880 oracle=1351
+CM chk=1 cap=7 mover=2 see0=1 searched=1143 oracle=402
+CM chk=1 cap=7 mover=3 see0=1 searched=1852 oracle=755
+CM chk=1 cap=7 mover=4 see0=1 searched=8890 oracle=3117
+CM chk=1 cap=7 mover=5 see0=0 searched=158 oracle=36
+CM chk=1 cap=7 mover=5 see0=1 searched=1475 oracle=602
+CM chk=1 cap=7 mover=6 see0=0 searched=502 oracle=77
+CM chk=1 cap=7 mover=6 see0=1 searched=2623 oracle=966
+CM chk=1 cap=7 mover=7 see0=1 searched=9583 oracle=2651
+CM chk=1 cap=7 mover=8 see0=1 searched=15846 oracle=12499
+CM chk=1 cap=7 mover=9 see0=1 searched=180 oracle=69
+CM chk=1 cap=7 mover=10 see0=1 searched=107 oracle=34
+CM chk=1 cap=7 mover=11 see0=1 searched=8 oracle=1
+CM chk=1 cap=7 mover=12 see0=1 searched=75 oracle=33
+CM chk=1 cap=7 mover=13 see0=0 searched=196 oracle=70
+CM chk=1 cap=7 mover=13 see0=1 searched=898 oracle=208
+CM chk=1 cap=7 mover=14 see0=0 searched=329 oracle=67
+CM chk=1 cap=7 mover=14 see0=1 searched=1678 oracle=365
+CM chk=1 cap=9 mover=1 see0=1 searched=206 oracle=101
+CM chk=1 cap=9 mover=2 see0=1 searched=275 oracle=127
+CM chk=1 cap=9 mover=3 see0=1 searched=1271 oracle=545
+CM chk=1 cap=9 mover=4 see0=1 searched=4105 oracle=1631
+CM chk=1 cap=9 mover=5 see0=1 searched=779 oracle=180
+CM chk=1 cap=9 mover=6 see0=1 searched=1066 oracle=230
+CM chk=1 cap=9 mover=7 see0=1 searched=8620 oracle=3089
+CM chk=1 cap=9 mover=8 see0=1 searched=6963 oracle=2758
+CM chk=1 cap=9 mover=13 see0=1 searched=481 oracle=196
+CM chk=1 cap=9 mover=14 see0=0 searched=13 oracle=1
+CM chk=1 cap=9 mover=14 see0=1 searched=349 oracle=98
+CM chk=1 cap=10 mover=1 see0=1 searched=8 oracle=2
+CM chk=1 cap=10 mover=2 see0=1 searched=12 oracle=3
+CM chk=1 cap=10 mover=3 see0=1 searched=64 oracle=23
+CM chk=1 cap=10 mover=4 see0=1 searched=598 oracle=238
+CM chk=1 cap=10 mover=5 see0=0 searched=2 oracle=0
+CM chk=1 cap=10 mover=5 see0=1 searched=267 oracle=66
+CM chk=1 cap=10 mover=6 see0=1 searched=53 oracle=18
+CM chk=1 cap=10 mover=7 see0=1 searched=729 oracle=196
+CM chk=1 cap=10 mover=8 see0=1 searched=952 oracle=414
+CM chk=1 cap=10 mover=13 see0=1 searched=141 oracle=87
+CM chk=1 cap=10 mover=14 see0=1 searched=20 oracle=6
+CM chk=1 cap=11 mover=1 see0=1 searched=32 oracle=18
+CM chk=1 cap=11 mover=2 see0=1 searched=247 oracle=118
+CM chk=1 cap=11 mover=3 see0=1 searched=2826 oracle=1197
+CM chk=1 cap=11 mover=4 see0=1 searched=6509 oracle=2309
+CM chk=1 cap=11 mover=5 see0=0 searched=12 oracle=3
+CM chk=1 cap=11 mover=5 see0=1 searched=1225 oracle=405
+CM chk=1 cap=11 mover=6 see0=0 searched=46 oracle=5
+CM chk=1 cap=11 mover=6 see0=1 searched=846 oracle=154
+CM chk=1 cap=11 mover=7 see0=1 searched=11409 oracle=2834
+CM chk=1 cap=11 mover=8 see0=1 searched=6388 oracle=3488
+CM chk=1 cap=11 mover=13 see0=0 searched=1 oracle=0
+CM chk=1 cap=11 mover=13 see0=1 searched=558 oracle=83
+CM chk=1 cap=11 mover=14 see0=0 searched=7 oracle=1
+CM chk=1 cap=11 mover=14 see0=1 searched=287 oracle=38
+CM chk=1 cap=12 mover=1 see0=1 searched=84 oracle=43
+CM chk=1 cap=12 mover=2 see0=1 searched=192 oracle=80
+CM chk=1 cap=12 mover=3 see0=1 searched=320 oracle=130
+CM chk=1 cap=12 mover=4 see0=1 searched=783 oracle=282
+CM chk=1 cap=12 mover=5 see0=1 searched=225 oracle=81
+CM chk=1 cap=12 mover=6 see0=0 searched=15 oracle=10
+CM chk=1 cap=12 mover=6 see0=1 searched=1737 oracle=758
+CM chk=1 cap=12 mover=7 see0=1 searched=2916 oracle=845
+CM chk=1 cap=12 mover=8 see0=1 searched=2608 oracle=1678
+CM chk=1 cap=12 mover=13 see0=0 searched=1 oracle=0
+CM chk=1 cap=12 mover=13 see0=1 searched=99 oracle=17
+CM chk=1 cap=12 mover=14 see0=0 searched=19 oracle=0
+CM chk=1 cap=12 mover=14 see0=1 searched=186 oracle=44
+CM chk=1 cap=13 mover=1 see0=1 searched=406 oracle=199
+CM chk=1 cap=13 mover=2 see0=1 searched=237 oracle=143
+CM chk=1 cap=13 mover=3 see0=1 searched=1469 oracle=664
+CM chk=1 cap=13 mover=4 see0=1 searched=4007 oracle=1643
+CM chk=1 cap=13 mover=5 see0=1 searched=1390 oracle=421
+CM chk=1 cap=13 mover=6 see0=0 searched=6 oracle=6
+CM chk=1 cap=13 mover=6 see0=1 searched=2660 oracle=1076
+CM chk=1 cap=13 mover=7 see0=1 searched=7707 oracle=2501
+CM chk=1 cap=13 mover=8 see0=1 searched=8372 oracle=6454
+CM chk=1 cap=13 mover=9 see0=1 searched=13 oracle=6
+CM chk=1 cap=13 mover=11 see0=1 searched=1 oracle=0
+CM chk=1 cap=13 mover=12 see0=1 searched=8 oracle=2
+CM chk=1 cap=13 mover=13 see0=1 searched=295 oracle=72
+CM chk=1 cap=13 mover=14 see0=0 searched=5 oracle=3
+CM chk=1 cap=13 mover=14 see0=1 searched=415 oracle=113
+CM chk=1 cap=14 mover=1 see0=1 searched=998 oracle=322
+CM chk=1 cap=14 mover=2 see0=1 searched=329 oracle=150
+CM chk=1 cap=14 mover=3 see0=1 searched=580 oracle=228
+CM chk=1 cap=14 mover=4 see0=1 searched=5423 oracle=2429
+CM chk=1 cap=14 mover=5 see0=1 searched=2051 oracle=456
+CM chk=1 cap=14 mover=6 see0=1 searched=594 oracle=226
+CM chk=1 cap=14 mover=7 see0=1 searched=7873 oracle=2806
+CM chk=1 cap=14 mover=8 see0=1 searched=7495 oracle=6118
+CM chk=1 cap=14 mover=13 see0=1 searched=163 oracle=57
+CM chk=1 cap=14 mover=14 see0=1 searched=413 oracle=123
+CHKSTAT cut=0 depth=d6-7 nobeta=32559 same-first=2472 tt=924 goodcap=0 badcap=469 goodquiet=0 badquiet=939
+CHKSTAT cut=0 depth=d8-10 nobeta=35354 same-first=2469 tt=997 goodcap=0 badcap=470 goodquiet=0 badquiet=912
+CHKSTAT cut=0 depth=d11+ nobeta=30603 same-first=1456 tt=1107 goodcap=0 badcap=334 goodquiet=0 badquiet=686
+CHKSTAT cut=1 depth=d6-7 nobeta=6672 same-first=82932 tt=46007 goodcap=0 badcap=13509 goodquiet=0 badquiet=15895
+CHKSTAT cut=1 depth=d8-10 nobeta=6301 same-first=57245 tt=44038 goodcap=0 badcap=16519 goodquiet=0 badquiet=16487
+CHKSTAT cut=1 depth=d11+ nobeta=4157 same-first=29436 tt=27839 goodcap=0 badcap=14645 goodquiet=0 badquiet=14430
+TOTAL nodesTested=1972849 aborted=0

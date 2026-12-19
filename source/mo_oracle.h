@@ -34,6 +34,8 @@ struct Rec {
     int      cap;
     int      inhand;  // -1 no capture, 0 captured type not in hand, 1 already in hand
     int      ptype;
+    int      mtype = 0;
+    int      see0 = 0;
 };
 
 // stats[cut][depthbin][class]
@@ -62,6 +64,8 @@ struct State {
     // capture stats at cut nodes: [stage good=0/bad=1][inhand 0/1] : searched, value>=beta, is oracle move
     uint64_t capN[2][2] = {}, capB[2][2] = {}, capO[2][2] = {};
     uint64_t capTypeN[16][2] = {}, capTypeO[16][2] = {};
+    uint64_t cmN[2][16][16][2] = {}, cmO[2][16][16][2] = {};
+    uint64_t cntChk[2][3][C_N] = {};  // bad captures: [captured full type][mover full type][see>=0]
     std::string statsFile;
 
     State() {
@@ -97,6 +101,21 @@ struct State {
                 if (capTypeN[t][h])
                     std::fprintf(f, "CAPT badtype=%d inhand=%d searched=%llu oracle=%llu\n", t, h,
                                  (unsigned long long) capTypeN[t][h], (unsigned long long) capTypeO[t][h]);
+        for (int k = 0; k < 2; ++k)
+        for (int a = 0; a < 16; ++a)
+            for (int b = 0; b < 16; ++b)
+                for (int c = 0; c < 2; ++c)
+                    if (cmN[k][a][b][c])
+                        std::fprintf(f, "CM chk=%d cap=%d mover=%d see0=%d searched=%llu oracle=%llu\n", k, a, b, c,
+                                     (unsigned long long) cmN[k][a][b][c], (unsigned long long) cmO[k][a][b][c]);
+        for (int c = 0; c < 2; ++c)
+            for (int d = 0; d < 3; ++d)
+            {
+                std::fprintf(f, "CHKSTAT cut=%d depth=%s", c, dn[d]);
+                for (int k = 0; k < C_N; ++k)
+                    std::fprintf(f, " %s=%llu", cls_name[k], (unsigned long long) cntChk[c][d][k]);
+                std::fprintf(f, "\n");
+            }
         std::fprintf(f, "TOTAL nodesTested=%llu aborted=%llu\n", (unsigned long long) nodesTested, (unsigned long long) nAborted);
         std::fclose(f);
     }

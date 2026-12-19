@@ -31,11 +31,11 @@ Skripte und Rohdaten: `tools/search_audit/` (vollständige Technik-Tabelle mit Z
    Kalibrierung, nicht deutlich zu weit oder zu eng.
 4. **Shogi-spezifisch, einziger echter Unterschied zu SF: die Schlagzüge.** Ein Orakel, das nur Schläge
    vorzieht, spart in YO **−11,1 % Knoten** (fast die Hälfte des gesamten Orakel-Kopfraums von −23,9 % auf
-   denselben Stellungen); bei SF sind es −1,2 % (nicht signifikant). Der Orakel-Cutter ist an Cut-Knoten
-   oft ein **schlechter Schlag** (SEE unter der Good-Capture-Schwelle): 7–14 % aller Cut-Knoten, ~30 % der
-   geänderten (SF ~18 %). Die SF-Sortierung (SEE-Schwelle `-value/18`, schlechte Schläge erst nach allen
-   guten Quiets) passt zum Shogi weniger gut als zum Schach – plausibel, weil SEE im Shogi Drops nach dem
-   Schlag, Matt-Drohungen und Figurenrückgewinn aus der Hand nicht sieht.
+   denselben Stellungen); bei SF sind es −1,2 % (nicht signifikant). Ohne Knoten, an denen die Seite am Zug
+   im Schach steht, bleiben davon −9,0 % [−16,2, −0,9]. **Korrektur (Abschnitt 7):** Die Klasse „schlechter
+   Schlag“ enthielt alle Ausweichzüge im Schach; 92 % der so gezählten schneidenden „schlechten Schläge“ waren
+   Ausweichzüge. Außerhalb des Schachs schneiden echte schlechte Schläge nur selten (1,0 % der durchsuchten).
+   Knoten im Schach tragen etwa ein Viertel des gesamten Orakel-Kopfraums (A −23,9 % → ohne Schach −18,3 %).
 5. **Fazit „ausgereizt?“:** Strukturell ist YO genau so weit wie SF. Die gemessenen Obergrenzen
    (Orakel −21 % vs −20 % Knoten, +34 vs +42 Elo bei 50k Knoten; FP-Raten) sehen fast gleich aus, also gibt es **keinen großen strukturellen Rückstand**, den
    man durch „mehr SF portieren“ holen könnte. Das offensichtlich Unausgereizte ist die **Parametrisierung**:
@@ -104,9 +104,9 @@ Lesart:
 * YO trifft an Cut-Knoten **öfter** schon mit dem ersten Zug (46–62 % vs 35–53 %), auch der TT-Zug schneidet
   öfter (21 % vs 15–17 %). Der Anteil geänderter β-Knoten ist entsprechend etwas kleiner (30–50 % vs 37–58 %),
   die Knotenersparnis trotzdem gleich groß → die verbleibenden Fehlgriffe sind im Shogi teurer.
-* **Schlechte Schläge** sind im Shogi ein großer Teil der verpassten Cutter (7–14 % aller Cut-Knoten,
-  ~30 % der geänderten; SF ~18 %). Sie stehen heute in BAD_MOVES vor den schlechten Quiets, aber hinter
-  allen guten Quiets.
+* ~~**Schlechte Schläge** sind im Shogi ein großer Teil der verpassten Cutter~~ – **falsch klassifiziert**, siehe
+  Abschnitt 7: Die Spalten „schlechter Schlag“ und „schlechtes Quiet“ enthalten alle Ausweichzüge an Knoten im
+  Schach (`last_stage()` kennt die EVASION-Stufe nicht). Das gilt genauso für die SF-Tabelle aus Beyondfish.
 * Wie bei SF: Non-Cut-Knoten tragen wenig (Orakel-Teilbaum ≈ 3× so groß wie das Übersprungene).
   Feinsortierung der guten Quiets (E) bringt nur ~4 %.
 
@@ -179,14 +179,12 @@ als SF – der Kandidat für eine **Lockerung** (Margin 112·lmrDepth+152 kleine
   bringt im Mittel das, was sie in SF bringen (wenige Elo), wenn überhaupt.
 * **Kopfraum der Zugsortierung: gleich wie SF (~20 % Knoten, theoretisch).** Er liegt an Cut-Knoten in
   „welcher Zug schneidet“, also in Wissen, das die Suche nicht hat. Beyondfish fand, dass realistische
-  Sortiermodelle davon nur einen kleinen Teil holen. Shogi-spezifischer Ansatzpunkt: **schlechte Schläge an
-  Cut-Knoten** (größerer Anteil als in SF), z. B. Schläge mit SEE < 0, aber hoher captureHistory, oder
-  Schläge mit Schach, vor die schlechten Quiets bzw. vor einen Teil der guten Quiets.
-  Variante C (nur Schlag-Orakel) misst die Obergrenze dafür: **−11,1 % Knoten**, ~8× so viel wie bei SF.
-  Das ist der einzige Bereich, in dem YO messbar mehr Kopfraum als SF hat, und damit der beste Kandidat für
-  shogi-eigene Arbeit an der Zugsortierung (z. B. Good-Capture-Schwelle in Abhängigkeit von captureHistory
-  oder Schach/Drohung, oder schlechte Schläge an Cut-Knoten vor die guten Quiets). Wie immer bei Beyondfish:
-  Knotenersparnis ist kein Elo-Beweis, ein solcher Patch braucht Partien.
+  Sortiermodelle davon nur einen kleinen Teil holen. Variante C (nur Schlag-Orakel) misst **−11,1 %**,
+  ohne Schach-Knoten **−9,0 %**, ~8× so viel wie bei SF. Die erste Vermutung („schlechte Schläge stehen zu
+  weit hinten“) hat sich nach der Korrektur in Abschnitt 7 nicht bestätigt, und ein statischer Patch war
+  neutral (Abschnitt 6). Neu dazugekommen: **Knoten im Schach** tragen etwa ein Viertel des Orakel-Kopfraums
+  (Sortierung der Ausweichzüge, im Shogi mit Zwischendrops besonders vielfältig). Beides sind Obergrenzen,
+  kein Elo-Beweis.
 * **Pruning-Kalibrierung: ähnlich SF, also vermutlich nahe am lokalen Optimum der Struktur.** Die
   Schach-Margen passen zufällig ungefähr; Ausnahme Quiet-Futility (zu konservativ).
 * **Was wirklich unausgereizt ist: die Parameter.** Fast alle Suchkonstanten (weit über 100) sind Schach-SPSA-Werte.
@@ -224,7 +222,8 @@ Modus 1, 150 Stellungen, Tiefe 14, nur Cut-Knoten; `results/cap_hand_stats_d14.t
 
 Der Gesamteffekt (14,7 vs 6,6 %) ist Simpsons Paradox: Bauern sind fast immer schon in der Hand und schneiden selten.
 Innerhalb jedes Typs schneiden Schläge eines **schon vorhandenen** Typs häufiger. Die Hand-Hypothese ist damit
-nicht bestätigt; was trennt, ist der geschlagene Typ (Läufer/Turm 37–55 %, Bauer 2 %). Bei guten Schlägen
+nicht bestätigt. ~~Was trennt, ist der geschlagene Typ (Läufer/Turm 37–55 %, Bauer 2 %).~~ (Diese Typ-Raten
+waren fast ganz Ausweichzüge im Schach, z. B. König schlägt schachgebende Figur; siehe Abschnitt 7.) Bei guten Schlägen
 gibt es keinen Hand-Effekt (18,0 vs 18,4 %).
 
 **Patch-Varianten** (Build mit `-DCAP_EXP`, Umschaltung `YO_CAPV`; Standard-Build unverändert), Knoten bis Tiefe 14
@@ -243,3 +242,35 @@ auf 300 Stellungen gegenüber Stock:
 Adjudikation wie oben): 2400 Partien, Ptnml [274, 35, 589, 35, 267], **−2,0 Elo [−15,4, +11,4]**.
 Neutral, ein Gewinn über +11 Elo ist ausgeschlossen. Wie bei Beyondfish: Der Orakel-Kopfraum bei den Schlägen
 (−11 % Knoten) ist mit einer einfachen statischen Regel nicht abzuholen. Kein Patch empfohlen.
+
+## 7. Korrektur: Ausweichzüge im Schach als „schlechte Schläge“ gezählt
+
+Der Klassifikator `MovePicker::last_stage()` (aus dem Beyondfish-Port übernommen) liefert 1 für GOOD_CAPTURE,
+2 für GOOD_QUIET und 3 für alles andere. Steht die Seite am Zug im Schach, sortiert der MovePicker in der Stufe
+EVASION (Schläge auf den Schachgeber zuerst), ohne Gut/Schlecht-Teilung. Jeder Ausweichzug wurde daher als
+„schlechter Schlag“ bzw. „schlechtes Quiet“ gezählt. Die SF-Zahlen aus Beyondfish haben denselben Fehler.
+Aufgefallen ist es daran, dass „König schlägt Turm“ der häufigste schneidende „schlechte Schlag“ war.
+
+Nachmessung (300 Stellungen, Tiefe 14, getrennt nach Schach, `results/F_*.stats`):
+
+| | durchsuchte „schlechte Schläge“ an Cut-Knoten | davon Orakelzug | Anteil an allen so gezählten Orakel-Schlägen |
+|---|---:|---:|---:|
+| Knoten im Schach (Ausweichzüge) | 752.842 | 319.712 (42,5 %) | **92,3 %** |
+| Knoten nicht im Schach | 2.683.135 | 26.656 (1,0 %) | 7,7 % |
+
+Außerhalb des Schachs schneiden echte schlechte Schläge selten (Bauer 0,5–1,5 %, Silber/Gold 1–4 %,
+Läufer/Pferd 2–8 %, Turm 2–6 %). Die Hand- und die Typ-Tabellen in Abschnitt 6 sind damit überholt. Neue
+Orakelvarianten auf denselben 300 Stellungen:
+
+| Variante | Knoten |
+|---|---|
+| A (alle Nicht-PV-Knoten) | −23,9 % |
+| G (wie A, aber nicht an Knoten im Schach) | −18,3 % [−24,9, −11,1] |
+| C (nur Schläge) | −11,1 % [−18,5, −2,3] |
+| F (nur Schläge, nicht an Knoten im Schach) | −9,0 % [−16,2, −0,9] |
+
+Folgerungen: Der Schlag-Kopfraum außerhalb des Schachs bleibt (−9 %), liegt aber nicht bei „schlechten Schlägen
+zu weit hinten“, sondern verteilt sich auf viele Schläge, die einzeln selten schneiden. Deshalb trifft ihn
+keine einfache statische Regel (Abschnitt 6: neutral). Knoten im Schach tragen etwa ein Viertel des gesamten
+Orakel-Kopfraums. Die Ausweichsortierung (Schläge auf den Schachgeber nach Figurenwert, sonst nur mainHistory +
+eine Continuation-History) ist damit der nächste naheliegende Ansatzpunkt.
