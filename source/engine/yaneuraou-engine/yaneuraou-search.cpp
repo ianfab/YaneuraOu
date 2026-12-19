@@ -1,4 +1,10 @@
-﻿#include "../../config.h"
+﻿#ifdef MO_ORACLE
+#include "../../mo_oracle.h"
+#endif
+#ifdef PRUNE_AUDIT
+#include "../../prune_audit.h"
+#endif
+#include "../../config.h"
 
 #if defined(YANEURAOU_ENGINE)
 
@@ -67,6 +73,52 @@
 #include "../../mate/mate.h"
 
 namespace YaneuraOu {
+#ifdef MO_ORACLE
+struct MoSnap {
+    Search::Stack st[5];
+    Search::Stack* ss;
+    u64            nodes;
+    int            sel, nmp;
+};
+    #define MO_SNAP(S, SS) \
+        MoSnap S; \
+        S.ss = (SS); \
+        for (int i_ = -2; i_ <= 2; ++i_) \
+            S.st[i_ + 2] = *((SS) + i_); \
+        S.nodes = u64(nodes); S.sel = selDepth; S.nmp = nmpMinPly; \
+        MO::st().guard++; MO::st().startNodes = u64(nodes); MO::st().aborted = false; MO::begin();
+    #define MO_UNSNAP(S) \
+        MO::rollback(); \
+        MO::st().guard--; \
+        for (int i_ = -2; i_ <= 2; ++i_) \
+            *(S.ss + i_) = S.st[i_ + 2]; \
+        nodes = S.nodes; selDepth = S.sel; nmpMinPly = S.nmp;
+#endif
+
+#ifdef PRUNE_AUDIT
+#define AUD_SKIP(t) (AUD::st().skipTech == (t) && AUD::st().skipPly == ss->ply)
+#define AUD_NODE(t, dir, aux) \
+    if (!PvNode && !excludedMove && AUD::st().want(t)) { \
+        auto& A_ = AUD::st(); A_.busy = true; A_.skipTech = (t); A_.skipPly = ss->ply; \
+        MO_SNAP(asnap_, ss); (ss - 1)->reduction = priorReduction; \
+        Value av_ = search<nodeType>(pos, ss, moAlphaIn, moBetaIn, moDepthIn, cutNode); \
+        const bool ab_ = MO::st().aborted; u64 cost_ = u64(nodes) - asnap_.nodes; \
+        MO_UNSNAP(asnap_); A_.skipTech = -1; A_.skipPly = -1; A_.busy = false; \
+        A_.row(t, dir, moDepthIn, cutNode, ss->ply, av_, moAlphaIn, moBetaIn, cost_, aux, ss->ttHit, 0, ab_); }
+#define AUD_MOVE_DO(t, aux) { \
+        auto& A_ = AUD::st(); A_.busy = true; MO_SNAP(msnap_, ss); \
+        do_move(pos, move, givesCheck, capture, *ss); \
+        Value mv_ = -search<NonPV>(pos, ss + 1, -(alpha + 1), -alpha, newDepth, !cutNode); \
+        undo_move(pos, move); const bool ab_ = MO::st().aborted; u64 cost_ = u64(nodes) - msnap_.nodes; \
+        MO_UNSNAP(msnap_); A_.busy = false; \
+        A_.row(t, -1, depth, cutNode, ss->ply, mv_, alpha, beta, cost_, aux, ss->ttHit, moveCount, ab_); }
+#define AUD_MOVE(t, aux) if (AUD::st().want(t)) AUD_MOVE_DO(t, aux)
+#else
+#define AUD_SKIP(t) false
+#define AUD_NODE(t, dir, aux)
+#define AUD_MOVE(t, aux)
+#define AUD_MOVE_DO(t, aux)
+#endif
 
 using namespace Search;
 using namespace Eval;  // Eval::PieceValue
@@ -2077,6 +2129,21 @@ SYSV_ABI Value Search::Worker::search(
     //     allNodeとは、ゲーム木探索で、全ての子ノードを評価する必要があるノードのこと。
 
     const bool     allNode  = !(PvNode || cutNode);
+#ifdef MO_ORACLE
+    const Value moAlphaIn = alpha, moBetaIn = beta;
+    const Depth moDepthIn = depth;
+    Move        moOracle  = Move::none();
+    bool        moPending = false;
+    bool        moNoBreak = false;
+    bool        moForced  = false;
+    int         moStageLast = 0;
+    // runaway shadow guard
+    if (MO::st().guard && u64(nodes) - MO::st().startNodes > MO::st().cap)
+    {
+        MO::st().aborted = true;
+        return alpha;
+    }
+#endif
 
     // Dive into quiescence search when the depth reaches zero
     // 残り探索深さが1手未満であるなら現在の局面のまま静止探索を呼び出す
@@ -2752,7 +2819,7 @@ SYSV_ABI Value Search::Worker::search(
     // アクセス競合が起こり得るため、TT値の妥当性を必ず確認する。
 
     if (!PvNode && !excludedMove && is_valid(ttData.value)
-        && ttData.depth > depth - (ttData.value <= beta))
+        && ttData.depth > depth - (ttData.value <= beta) && !AUD_SKIP(AUD::T_TT))
     {
         // Case A: TT entry can produce a cutoff
         // 十分な深さがあり、現在の窓に対するboundが正しければカットできる。
@@ -2821,12 +2888,12 @@ SYSV_ABI Value Search::Worker::search(
                 // Check that the ttValue after the tt move would also trigger a cutoff
                 // TT手を指した後の保存値も、同じ方向のカットを支持するか確認する。
                 if (!is_valid(ttDataNext.value))
-                    return ttData.value;
+                    { AUD_NODE(AUD::T_TT, ttData.value >= beta ? 1 : -1, ttData.depth - depth) return ttData.value; }
                 if ((ttData.value >= beta) == (-ttDataNext.value >= beta))
-                    return ttData.value;
+                    { AUD_NODE(AUD::T_TT, ttData.value >= beta ? 1 : -1, ttData.depth - depth) return ttData.value; }
             }
             else
-                return ttData.value;
+                { AUD_NODE(AUD::T_TT, ttData.value >= beta ? 1 : -1, ttData.depth - depth) return ttData.value; }
 #if STOCKFISH
         }
 #endif
@@ -2954,8 +3021,11 @@ SYSV_ABI Value Search::Worker::search(
     // 評価値が非常に低いallNodeでは通常探索を省き、qsearchの値を返す。
     // 詰み探索モードでは、この枝刈りを行わない。
 
-    if (allNode && eval < alpha - 339 * depth && !seekMate)
+    if (allNode && eval < alpha - 339 * depth && !seekMate && !AUD_SKIP(AUD::T_RAZOR))
+    {
+        AUD_NODE(AUD::T_RAZOR, -1, (alpha - eval) / std::max(1, int(depth)))
         return qsearch<NonPV>(pos, ss, alpha, beta);
+    }
 
 	// -----------------------
     // Step 9. Futility pruning: child node
@@ -2977,7 +3047,7 @@ SYSV_ABI Value Search::Worker::search(
 	*/
 
     if (!ss->ttPv && depth < (seekMate ? 6 : 19) && eval >= beta && (!ttData.move || ttCapture)
-        && !is_loss(beta) && !is_win(eval))
+        && !is_loss(beta) && !is_win(eval) && !AUD_SKIP(AUD::T_RFP))
     {
         Value futilityMult = std::min(45 + depth * 4, 87);
         futilityMult -= 20 * !ss->ttHit;
@@ -2991,6 +3061,7 @@ SYSV_ABI Value Search::Worker::search(
             return (702 * beta + 322 * eval) / 1024;
 #else
         {
+            AUD_NODE(AUD::T_RFP, 1, eval - futilityMargin - beta)
             // Keep the weights complementary when tuning the blend.
             // SPSAでは重みの合計を1024に保ち、混合によって評価値の範囲が広がるのを防ぐ。
             const int betaWeight = 702;
@@ -3013,7 +3084,7 @@ SYSV_ABI Value Search::Worker::search(
     // 💡 盤上にpawn以外の駒がある ≒ pawnだけの終盤ではない。
     // 🤔 将棋でもこれに相当する条件が必要かも。
 #endif
-        && ss->ply >= nmpMinPly
+        && ss->ply >= nmpMinPly && !AUD_SKIP(AUD::T_NMP)
         // Limit dynamic NMP reductions in deeply negative windows.
         // 深い負の探索窓では、評価差に応じたNMPの過大な削減を避ける。閾値は将棋用に調整する。
 #if STOCKFISH
@@ -3071,6 +3142,7 @@ SYSV_ABI Value Search::Worker::search(
 
             if (nmpMinPly || depth < 16)
             {
+                AUD_NODE(AUD::T_NMP, 1, ss->staticEval - beta)
                 ++ss->priorNMPFailHigh;
                 return nullValue;
             }
@@ -3093,6 +3165,7 @@ SYSV_ABI Value Search::Worker::search(
 
             if (v >= beta)
             {
+                AUD_NODE(AUD::T_NMP, 1, ss->staticEval - beta)
                 ++ss->priorNMPFailHigh;
                 return nullValue;
             }
@@ -3142,7 +3215,7 @@ SYSV_ABI Value Search::Worker::search(
     // If value from transposition table is lower than probCutBeta, don't attempt
     // probCut there
     // 置換表から得た値が probCutBeta より低い場合は、そこで probCut を試みない。
-    if (depth >= 3 && !is_decisive(beta) && !(is_valid(ttData.value) && ttData.value < probCutBeta))
+    if (depth >= 3 && !is_decisive(beta) && !(is_valid(ttData.value) && ttData.value < probCutBeta) && !AUD_SKIP(AUD::T_PCUT))
     {
 #if STOCKFISH
         assert(probCutBeta < VALUE_INFINITE && probCutBeta > beta);
@@ -3193,7 +3266,10 @@ SYSV_ABI Value Search::Worker::search(
                                probCutDepth + 1, move, unadjustedStaticEval, tt.generation());
 
                 if (!is_decisive(value))
+                {
+                    AUD_NODE(AUD::T_PCUT, 1, value - probCutBeta)
                     return value - (probCutBeta - beta);
+                }
             }
         } // end of while
           // whileループの終わり。
@@ -3209,8 +3285,11 @@ moves_loop:  // When in check, search starts here
 
     probCutBeta = beta + 404;
     if ((ttData.bound & BOUND_LOWER) && ttData.depth >= depth - 4 && ttData.value >= probCutBeta
-        && !is_decisive(beta) && is_valid(ttData.value) && !is_decisive(ttData.value) && !seekMate)
+        && !is_decisive(beta) && is_valid(ttData.value) && !is_decisive(ttData.value) && !seekMate && !AUD_SKIP(AUD::T_PCSMALL))
+    {
+        AUD_NODE(AUD::T_PCSMALL, 1, ttData.value - probCutBeta)
         return probCutBeta;
+    }
 
 	// -----------------------
     // 🚀 moves loopに入る前の準備
@@ -3224,6 +3303,73 @@ moves_loop:  // When in check, search starts here
       (ss - 4)->continuationHistory, (ss - 5)->continuationHistory, (ss - 6)->continuationHistory};
 
 
+#ifdef MO_ORACLE
+    {
+        auto& O = MO::st();
+        if (O.guard && O.shadowPly == ss->ply)
+            moNoBreak = O.fullWidth;
+        if (O.K && !O.guard && !rootNode && !PvNode && !excludedMove && moDepthIn >= O.K
+            && (O.var != 'D' || cutNode))
+        {
+            O.rec.clear();
+            O.shadowPly  = ss->ply;
+            O.fullWidth  = O.mode == 1 && cutNode;
+            MO_SNAP(snap, ss);
+            (ss - 1)->reduction = priorReduction;
+            search<nodeType>(pos, ss, moAlphaIn, moBetaIn, moDepthIn, cutNode);
+            const bool ab = O.aborted;
+            MO_UNSNAP(snap);
+            O.fullWidth = false;
+            O.shadowPly = -1;
+            if (ab)
+                O.nAborted++;
+            else
+            {
+            const int db = moDepthIn <= 7 ? 0 : moDepthIn <= 10 ? 1 : 2;
+            int       best = -1;
+            for (int i = 0; i < int(O.rec.size()); ++i)
+                if (O.rec[i].value >= moBetaIn && (best < 0 || O.rec[i].nodes < O.rec[best].nodes))
+                    best = i;
+            O.nodesTested++;
+            int cls = MO::C_NOBETA;
+            if (best >= 0)
+            {
+                const MO::Rec& R = O.rec[best];
+                uint64_t       before = 0;
+                for (int i = 0; i < best; ++i)
+                    before += O.rec[i].nodes;
+                if (best == 0)
+                    cls = R.stage == 0 ? MO::C_TT : MO::C_SAME;
+                else if (R.stage == 1)
+                    cls = MO::C_GCAP;
+                else if (R.stage == 2)
+                    cls = MO::C_GQUIET;
+                else
+                    cls = R.cap ? MO::C_BCAP : MO::C_BQUIET;
+                O.gainNodes[cutNode][db] += before;
+                O.oracleNodes[cutNode][db] += R.nodes;
+                if (!O.ignore && best > 0)
+                {
+                    const Move m = Move(R.move);
+                    const bool isCap = R.cap;
+                    if (O.var == 'E')
+                    {
+                        if (!isCap)
+                            moOracle = m;
+                    }
+                    else if (O.var == 'B' ? !isCap : O.var == 'C' ? isCap : true)
+                    {
+                        moOracle  = m;
+                        moPending = true;
+                    }
+                }
+            }
+            O.cnt[cutNode][db][cls]++;
+            }
+        }
+    }
+#endif
+
     MovePicker mp(pos, ttData.move, depth, &mainHistory, &lowPlyHistory, &captureHistory, contHist,
                   &sharedHistory, ss->ply);
 
@@ -3231,6 +3377,32 @@ moves_loop:  // When in check, search starts here
 
 	// 除外手やルートの探索対象外を除く、合法な候補手の数。枝刈りされた手も含む。
     int moveCount = 0;
+#ifdef PRUNE_AUDIT
+    bool audLmp = false, audLmpDecided = false;
+    int  audLmpLeft = 0;
+#endif
+
+#ifdef MO_ORACLE
+    if (moOracle && !moPending)
+        mp.set_boost(moOracle);
+    const bool moRecord = MO::st().guard && MO::st().shadowPly == ss->ply;
+    auto       moNext   = [&]() -> Move {
+        if (moPending)
+        {
+            moPending = false;
+            moForced  = true;
+            return moOracle;
+        }
+        Move m = mp.next_move();
+        while (moForced && m == moOracle && m != Move::none())
+            m = mp.next_move();
+        moStageLast = (m == ttData.move) ? 0 : mp.last_stage();
+        return m;
+    };
+    #define MO_NEXT() moNext()
+#else
+    #define MO_NEXT() mp.next_move()
+#endif
 
 	// -----------------------
     // Step 14. Loop through all legal moves until no moves remain
@@ -3241,7 +3413,7 @@ moves_loop:  // When in check, search starts here
 
     // MovePickerが返す指し手は合法性を満たす。
 
-    while ((move = mp.next_move()) != Move::none())
+    while ((move = MO_NEXT()) != Move::none())
     {
         ASSERT_LV3(move.is_ok());
         ASSERT_LV5(pos.pseudo_legal_s<true>(move) && pos.legal_promote(move) && pos.legal(move));
@@ -3341,8 +3513,21 @@ moves_loop:  // When in check, search starts here
             // Skip quiet moves if movecount exceeds our threshold
             // movecountが閾値を超えた場合、quietの手をスキップします
 
+#ifdef PRUNE_AUDIT
+            if (audLmp && !capture)
+            {
+                if (audLmpLeft > 0) { --audLmpLeft; AUD_MOVE_DO(AUD::T_LMP, moveCount - (3 + depth * depth) / (2 - improving)) continue; }
+                audLmp = false; mp.skip_quiet_moves(); continue;
+            }
+            if (moveCount >= (3 + depth * depth) / (2 - improving))
+            {
+                if (!audLmpDecided) { audLmpDecided = true; if (AUD::st().want(AUD::T_LMP)) { audLmp = true; audLmpLeft = 3; } }
+                if (!audLmp) mp.skip_quiet_moves();
+            }
+#else
             if (moveCount >= (3 + depth * depth) / (2 - improving))
                 mp.skip_quiet_moves();
+#endif
 
             // Reduced depth of the next LMR search
             // 次のLMR探索における減らさたあとの深さ
@@ -3375,7 +3560,10 @@ moves_loop:  // When in check, search starts here
                                         + PieceValue[capturedPiece] + 117 * captHist / 1024;
 
                     if (futilityValue <= alpha)
+                    {
+                        AUD_MOVE(AUD::T_CFUT, alpha - futilityValue)
                         continue;
+                    }
                 }
 
                 // SEE based pruning for captures and checks.
@@ -3393,7 +3581,10 @@ moves_loop:  // When in check, search starts here
                 if (alpha >= VALUE_DRAW
 #endif
                     && !pos.see_ge(move, -margin))
+                {
+                    AUD_MOVE(AUD::T_CSEE, margin)
                     continue;
+                }
 
             }
             else if (!ss->followPV || !PvNode)
@@ -3407,7 +3598,10 @@ moves_loop:  // When in check, search starts here
                 // Continuation historyに基づいた枝刈り(historyの値が悪いものに関してはskip)
 
                 if (history < -4346 * depth)
+                {
+                    AUD_MOVE(AUD::T_HIST, -4346 * depth - history)
                     continue;
+                }
 
                 history += 69 * mainHistory[us][move.raw()] / 32;
 
@@ -3433,6 +3627,7 @@ moves_loop:  // When in check, search starts here
                 {
                     if (bestValue <= futilityValue && !is_win(futilityValue))
                         bestValue = futilityValue;
+                    AUD_MOVE(AUD::T_QFUT, alpha - futilityValue)
                     continue;
                 }
 
@@ -3450,7 +3645,10 @@ moves_loop:  // When in check, search starts here
                 // 💡 lmrDepthの2乗に比例するのでこのパラメーターの影響はすごく大きい。
 
                 if (!pos.see_ge(move, -25 * lmrDepth * lmrDepth))
+                {
+                    AUD_MOVE(AUD::T_QSEE, lmrDepth)
                     continue;
+                }
             }
         }
 
@@ -3579,6 +3777,7 @@ moves_loop:  // When in check, search starts here
                                  -CORRECTION_HISTORY_LIMIT / 4, CORRECTION_HISTORY_LIMIT / 4);
                     update_correction_history(pos, ss, *this, 1098 * bonus / 1024);
                 }
+                AUD_NODE(AUD::T_MCUT, 1, value - beta)
                 return value;
             }
 
@@ -3608,6 +3807,9 @@ moves_loop:  // When in check, search starts here
         // Count the move itself in the root effort.
         // ルートのeffortには、この着手自身による1ノードも含める。
         u64 nodeCount = rootNode ? u64(nodes) : 0;
+#ifdef MO_ORACLE
+        const u64 moN0 = u64(nodes);
+#endif
 
 		// -----------------------
         // Step 17. Make the move
@@ -3832,6 +4034,11 @@ moves_loop:  // When in check, search starts here
         // -----------------------
 
 		undo_move(pos, move);
+#ifdef MO_ORACLE
+        if (moRecord)
+            MO::st().rec.push_back(
+              {move.to_u32(), u64(nodes) - moN0, int(value), moveCount, moStageLast, int(capture)});
+#endif
 
 #if STOCKFISH
         assert(value > -VALUE_INFINITE && value < VALUE_INFINITE);
@@ -4018,6 +4225,14 @@ moves_loop:  // When in check, search starts here
 							また、non PVであるなら探索窓の幅が0なのでalphaを更新した時点で、
 							value >= betaが言えて、beta cutである。
 					*/
+#ifdef MO_ORACLE
+                    if (moNoBreak && moRecord)
+                    {
+                        if (move != bestMove)
+                            bestMove = move;
+                        continue;
+                    }
+#endif
                     break;
                 }
 
@@ -5334,6 +5549,10 @@ Move Skill::pick_best(const RootMoves& rootMoves, usize multiPV) {
 // 使用可能な時間を使い切ったかを検出して探索を停止し、デバッグ情報も出力する。
 
 void SearchManager::check_time(Search::Worker& worker) {
+#ifdef MO_ORACLE
+    if (MO::st().guard)
+        return;
+#endif
     if (--callsCnt > 0)
         return;
 

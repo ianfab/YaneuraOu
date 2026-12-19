@@ -14,6 +14,9 @@
 //     keepというのは人間の判断で必要(暗黙的に使っている)ので消すなという意味。
 
 #include "memory.h"
+#ifdef MO_ORACLE
+#include "mo_oracle.h"
+#endif
 #include "misc.h"
 #include "position.h"
 
@@ -72,6 +75,11 @@ struct StatsEntry {
     // このStatsEntry(Statsの1要素)に対して"<<"演算子でbonus値の加算が出来るようにしておく。
     // 値が範囲外にならないように制限してある。
     void operator<<(int bonus) {
+#ifdef MO_ORACLE
+        if (MO::st().jon)
+            MO::note_hist(
+              this, [](void* p, int v) { *static_cast<StatsEntry*>(p) = T(v); }, int(T(*this)));
+#endif
 
         // Make sure that bonus is in range [-D, D]
         // bonusが[-D,D]の範囲に収まるようにする

@@ -1,4 +1,7 @@
 ﻿#include "tt.h"
+#ifdef MO_ORACLE
+#include "mo_oracle.h"
+#endif
 
 #include <algorithm>
 #include <cassert>
@@ -180,6 +183,9 @@ static_assert(sizeof(Cluster) == 32, "Suboptimal Cluster size");
 
 void TTWriter::write(
   Key k, Value v, bool pv, Bound b, Depth d, Move m, Value ev, u8 curr_generation) {
+#ifdef MO_ORACLE
+    MO::note_tt(cluster);
+#endif
 
 #if !STOCKFISH
 	// value,evalが適切な範囲であるか(やねうら王独自追加)
@@ -266,6 +272,9 @@ TTWriter::TTWriter(Cluster* cl, int idx) :
 // TTEntryを有用でないものとしてマークする（保存されているdepthから指定された
 // ペナルティ値を減算する）。
 void TTWriter::penalize(int penalty) {
+#ifdef MO_ORACLE
+    MO::note_tt(cluster);
+#endif
     auto& entry = cluster->entry[index];
     // Guard against racy underflows, default to "unoccupied"
     // 競合によるアンダーフローを防ぐため0で打ち切り、0なら未使用として扱う。

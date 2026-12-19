@@ -569,6 +569,12 @@ dispatch:
 
             // 深さに応じた閾値で部分ソートする。浅い探索では全数ソートを避ける。
             // goodQuietThresholdとは別の閾値であり、良いquietの全数ソートを保証しない。
+#ifdef MO_ORACLE
+            if (oracleBoost != Move::none())
+                for (ExtMove* q = cur; q < endCur; ++q)
+                    if (Move(*q) == oracleBoost)
+                        q->value += 1 << 28;
+#endif
             partial_insertion_sort(cur, endCur, -3560 * depth);
 
             stage = GOOD_QUIET;
@@ -610,6 +616,10 @@ dispatch:
         sf_unreachable();
     }
 }
+
+#ifdef MO_ORACLE
+int MovePicker::last_stage() const { return stage == GOOD_CAPTURE ? 1 : stage == GOOD_QUIET ? 2 : 3; }
+#endif
 
 void MovePicker::skip_quiet_moves() {
     skipQuiets = true;

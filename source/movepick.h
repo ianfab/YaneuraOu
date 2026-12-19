@@ -60,6 +60,11 @@ class MovePicker {
     // 通常探索のquietを省略し、生成済みの悪いquietも返却対象から外す。
     // TT手と王手回避手は省略しない。
     void skip_quiet_moves();
+#ifdef MO_ORACLE
+    void set_boost(Move m) { oracleBoost = m; }
+    int  last_stage() const;
+    Move oracleBoost = Move::none();
+#endif
 
    private:
     template<typename Pred>
