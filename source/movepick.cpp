@@ -2,6 +2,9 @@
 
 #include <cassert>
 #include <limits>
+#ifdef CAP_EXP
+#include <cstdlib>
+#endif
 
 #include "bitboard.h"
 #include "misc.h"
@@ -529,8 +532,29 @@ dispatch:
 
     case GOOD_CAPTURE :
         if (Move move = select([&]() {
+#ifdef CAP_EXP
+                static const int capv = std::getenv("YO_CAPV") ? std::atoi(std::getenv("YO_CAPV")) : 0;
+                static const int capx = std::getenv("YO_CAPX") ? std::atoi(std::getenv("YO_CAPX")) : 90;
+                if (capv == 1 && pos.see_ge(*cur, -cur->value / 18 - capx))
+                    return true;
+                if (capv == 2 && (pos.gives_check(*cur) || pos.see_ge(*cur, -cur->value / 18)))
+                    return true;
+                if (capv == 3 && pos.see_ge(*cur, -cur->value / capx))
+                    return true;
+                if (capv == 0 && pos.see_ge(*cur, -cur->value / 18))
+                    return true;
+                if (capv >= 4)
+                {
+                    const PieceType ct = raw_type_of(pos.piece_on(cur->to_sq()));
+                    const bool big = ct == BISHOP || ct == ROOK
+                                  || (capv == 5 && (ct == SILVER || ct == GOLD));
+                    if (big || pos.see_ge(*cur, -cur->value / 18))
+                        return true;
+                }
+#else
                 if (pos.see_ge(*cur, -cur->value / 18))
                     return true;
+#endif
                 *endBadMoves++ = *cur;
                 return false;
             }))

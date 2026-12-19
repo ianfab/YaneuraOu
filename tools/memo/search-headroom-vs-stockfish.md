@@ -204,3 +204,42 @@ als SF – der Kandidat für eine **Lockerung** (Margin 112·lmrDepth+152 kleine
   qsearch-Regeln, Verifikation TT-warm (Ersparnis Untergrenze). Mit Stichproben ändert sich die Knotenzahl
   um ~6 % (LMP-Modus sortiert die übersprungenen Quiets anders weiter), deshalb nicht für Knotenvergleiche nutzen.
 * Orakel-Elo: kleine Partienzahl, Shogi-Paare sind sehr entschieden (viele 0/2-Paare) → breites KI.
+
+## 6. Nachtrag: Schlagzug-Patch und Hand-Hypothese
+
+**Hypothese (Hand):** Schlechte Schläge schneiden vor allem dann, wenn man den geschlagenen Steintyp noch nicht in
+der Hand hat (neue Drop-Möglichkeiten, die SEE nicht sieht). Gemessen in der Schattensuche (`MO_IGNORE=1`,
+Modus 1, 150 Stellungen, Tiefe 14, nur Cut-Knoten; `results/cap_hand_stats_d14.txt`):
+
+| schlechter Schlag auf | nicht in Hand: durchsucht / Orakel-Rate | schon in Hand: durchsucht / Orakel-Rate |
+|---|---|---|
+| alle | 853.235 / 14,7 % | 1.281.447 / 6,6 % |
+| Bauer | 142.696 / 2,1 % | 1.049.835 / 2,3 % |
+| Lanze | 93.900 / 5,1 % | 12.333 / 11,6 % |
+| Springer | 155.890 / 9,6 % | 64.097 / 13,7 % |
+| Silber | 195.552 / 12,5 % | 52.963 / 26,0 % |
+| Gold | 126.736 / 16,6 % | 49.248 / 24,7 % |
+| Läufer | 88.591 / 37,2 % | 43.347 / 44,9 % |
+| Turm | 49.870 / 49,0 % | 9.624 / 54,9 % |
+
+Der Gesamteffekt (14,7 vs 6,6 %) ist Simpsons Paradox: Bauern sind fast immer schon in der Hand und schneiden selten.
+Innerhalb jedes Typs schneiden Schläge eines **schon vorhandenen** Typs häufiger. Die Hand-Hypothese ist damit
+nicht bestätigt; was trennt, ist der geschlagene Typ (Läufer/Turm 37–55 %, Bauer 2 %). Bei guten Schlägen
+gibt es keinen Hand-Effekt (18,0 vs 18,4 %).
+
+**Patch-Varianten** (Build mit `-DCAP_EXP`, Umschaltung `YO_CAPV`; Standard-Build unverändert), Knoten bis Tiefe 14
+auf 300 Stellungen gegenüber Stock:
+
+| Variante | Knoten |
+|---|---|
+| SEE-Schwelle −value/18 − 1 Bauer | +1,8 % [−5,5, +10,0] |
+| SEE-Schwelle −value/18 − 3 Bauern | +7,7 % [−2,4, +19,3] |
+| Schläge mit Schach immer „gut“ | −0,6 % [−9,8, +8,7] |
+| SEE-Schwelle −value/9 | +4,7 % [−6,6, +19,2] |
+| **schlechter Schlag auf Läufer/Turm zählt als gut** (V4) | −3,7 % [−11,0, +4,4] |
+| wie V4, zusätzlich Silber/Gold | +10,6 % [−2,8, +26,4] |
+
+**Partien V4 vs Stock** (dieselbe Binary, 30k Knoten/Zug, 1200 Eröffnungen aus dem Stellungssatz mit Farbtausch,
+Adjudikation wie oben): 2400 Partien, Ptnml [274, 35, 589, 35, 267], **−2,0 Elo [−15,4, +11,4]**.
+Neutral, ein Gewinn über +11 Elo ist ausgeschlossen. Wie bei Beyondfish: Der Orakel-Kopfraum bei den Schlägen
+(−11 % Knoten) ist mit einer einfachen statischen Regel nicht abzuholen. Kein Patch empfohlen.

@@ -3365,6 +3365,22 @@ moves_loop:  // When in check, search starts here
                 }
             }
             O.cnt[cutNode][db][cls]++;
+            if (cutNode)
+                for (int i = 0; i < int(O.rec.size()); ++i)
+                {
+                    const MO::Rec& R = O.rec[i];
+                    if (R.inhand < 0 || R.stage == 0 || R.stage == 2)
+                        continue;
+                    const int g = R.stage == 3;
+                    O.capN[g][R.inhand]++;
+                    O.capB[g][R.inhand] += R.value >= moBetaIn;
+                    O.capO[g][R.inhand] += i == best;
+                    if (g)
+                    {
+                        O.capTypeN[R.ptype & 15][R.inhand]++;
+                        O.capTypeO[R.ptype & 15][R.inhand] += i == best;
+                    }
+                }
             }
         }
     }
@@ -4037,7 +4053,10 @@ moves_loop:  // When in check, search starts here
 #ifdef MO_ORACLE
         if (moRecord)
             MO::st().rec.push_back(
-              {move.to_u32(), u64(nodes) - moN0, int(value), moveCount, moStageLast, int(capture)});
+              {move.to_u32(), u64(nodes) - moN0, int(value), moveCount, moStageLast, int(capture),
+               (capture && pos.piece_on(move.to_sq()) != NO_PIECE)
+                 ? int(hand_count(pos.hand_of(pos.side_to_move()), raw_type_of(pos.piece_on(move.to_sq()))) > 0) : -1,
+               capture && pos.piece_on(move.to_sq()) != NO_PIECE ? int(raw_type_of(pos.piece_on(move.to_sq()))) : 0});
 #endif
 
 #if STOCKFISH

@@ -1,0 +1,25 @@
+STAT cut=0 depth=d6-7 nobeta=310173 same-first=18805 tt=9737 goodcap=1402 badcap=3335 goodquiet=8699 badquiet=3501 gainNodes=244310 oracleNodes=1158518
+STAT cut=0 depth=d8-10 nobeta=304794 same-first=15656 tt=8658 goodcap=1302 badcap=2782 goodquiet=8475 badquiet=3403 gainNodes=705513 oracleNodes=2861303
+STAT cut=0 depth=d11+ nobeta=205849 same-first=6076 tt=6027 goodcap=754 badcap=1337 goodquiet=4926 badquiet=2558 gainNodes=3720209 oracleNodes=10561050
+STAT cut=1 depth=d6-7 nobeta=63424 same-first=185120 tt=136468 goodcap=10203 badcap=38885 goodquiet=48864 badquiet=34781 gainNodes=3103078 oracleNodes=4229338
+STAT cut=1 depth=d8-10 nobeta=65060 same-first=156227 tt=134897 goodcap=12488 badcap=55711 goodquiet=72991 badquiet=51544 gainNodes=8705338 oracleNodes=11715560
+STAT cut=1 depth=d11+ nobeta=38290 same-first=88935 tt=104297 goodcap=11455 badcap=59601 goodquiet=68876 badquiet=50908 gainNodes=34283745 oracleNodes=50072077
+CAP stage=good inhand=0 searched=454324 reachbeta=182947 oracle=81925
+CAP stage=good inhand=1 searched=320422 reachbeta=127861 oracle=59052
+CAP stage=bad inhand=0 searched=853235 reachbeta=288155 oracle=125529
+CAP stage=bad inhand=1 searched=1281447 reachbeta=228372 oracle=84858
+CAPT badtype=1 inhand=0 searched=142696 oracle=2996
+CAPT badtype=1 inhand=1 searched=1049835 oracle=23987
+CAPT badtype=2 inhand=0 searched=93900 oracle=4786
+CAPT badtype=2 inhand=1 searched=12333 oracle=1431
+CAPT badtype=3 inhand=0 searched=155890 oracle=14931
+CAPT badtype=3 inhand=1 searched=64097 oracle=8754
+CAPT badtype=4 inhand=0 searched=195552 oracle=24385
+CAPT badtype=4 inhand=1 searched=52963 oracle=13746
+CAPT badtype=5 inhand=0 searched=88591 oracle=32914
+CAPT badtype=5 inhand=1 searched=43347 oracle=19481
+CAPT badtype=6 inhand=0 searched=49870 oracle=24458
+CAPT badtype=6 inhand=1 searched=9624 oracle=5283
+CAPT badtype=7 inhand=0 searched=126736 oracle=21059
+CAPT badtype=7 inhand=1 searched=49248 oracle=12176
+TOTAL nodesTested=2417274 aborted=0

@@ -32,6 +32,8 @@ struct Rec {
     int      idx;
     int      stage;  // 0 tt, 1 good capture, 2 good quiet, 3 bad move (stock picker stage)
     int      cap;
+    int      inhand;  // -1 no capture, 0 captured type not in hand, 1 already in hand
+    int      ptype;
 };
 
 // stats[cut][depthbin][class]
@@ -57,6 +59,9 @@ struct State {
     uint64_t gainNodes[2][3] = {};   // sum of subtree nodes of moves preceding the oracle move (shadow)
     uint64_t oracleNodes[2][3] = {}; // sum nodes of oracle move subtree (shadow)
     uint64_t shadowNodesTotal = 0, nodesTested = 0;
+    // capture stats at cut nodes: [stage good=0/bad=1][inhand 0/1] : searched, value>=beta, is oracle move
+    uint64_t capN[2][2] = {}, capB[2][2] = {}, capO[2][2] = {};
+    uint64_t capTypeN[16][2] = {}, capTypeO[16][2] = {};
     std::string statsFile;
 
     State() {
@@ -83,6 +88,15 @@ struct State {
                 std::fprintf(f, " gainNodes=%llu oracleNodes=%llu\n", (unsigned long long) gainNodes[c][d],
                              (unsigned long long) oracleNodes[c][d]);
             }
+        for (int g = 0; g < 2; ++g)
+            for (int h = 0; h < 2; ++h)
+                std::fprintf(f, "CAP stage=%s inhand=%d searched=%llu reachbeta=%llu oracle=%llu\n", g ? "bad" : "good", h,
+                             (unsigned long long) capN[g][h], (unsigned long long) capB[g][h], (unsigned long long) capO[g][h]);
+        for (int t = 0; t < 16; ++t)
+            for (int h = 0; h < 2; ++h)
+                if (capTypeN[t][h])
+                    std::fprintf(f, "CAPT badtype=%d inhand=%d searched=%llu oracle=%llu\n", t, h,
+                                 (unsigned long long) capTypeN[t][h], (unsigned long long) capTypeO[t][h]);
         std::fprintf(f, "TOTAL nodesTested=%llu aborted=%llu\n", (unsigned long long) nodesTested, (unsigned long long) nAborted);
         std::fclose(f);
     }
